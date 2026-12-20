@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المواد والمقررات | جامعتي</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <img src="assets/logo.png" alt="شعار جامعتي">
+        <h1>جامعتي</h1>
+        <p>المواد والمقررات الدراسية</p>
+    </header>
+
+    <nav class="navbar">
+        <a href="index.html">الرئيسية</a>
+        <a href="university-services.html">الخدمات الطلابية</a>
+        <a href="schedules.html">المواعيد والجداول</a>
+        <a href="announcements.html">الإعلانات والتنبيهات</a>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <h2>📚 المواد والمقررات</h2>
+            <p>اختر الفرقة الدراسية للوصول إلى المقررات الخاصة بك.</p>
+        </section>
+
+        <section class="about">
+            <h2>اختر الفرقة الدراسية</h2>
+            <select id="yearSelect" onchange="showSubjects()"
+                style="width:100%; max-width:350px; padding:14px; margin:20px auto; border:2px solid #5B00B7; border-radius:12px; font-size:17px; font-family:Tahoma;">
+                <option value="">-- اختر الفرقة --</option>
+                <option value="first">الفرقة الأولى</option>
+                <option value="second">الفرقة الثانية</option>
+                <option value="third">الفرقة الثالثة</option>
+                <option value="fourth">الفرقة الرابعة</option>
+            </select>
+        </section>
+
+        <section id="subjectsSection" style="display:none;">
+            <h2 id="yearTitle"></h2>
+            <div class="services" id="subjectsList"></div>
+        </section>
+    </main>
+
+    <footer>
+        <h3>جامعتي | منصة الخدمات التعليمية</h3>
+        <p>معاً نحو تجربة جامعية أفضل</p>
+        <p>جميع الحقوق محفوظة © 2027</p>
+    </footer>
+
+    <script>
+        function showSubjects() {
+            const year = document.getElementById("yearSelect").value;
+            const section = document.getElementById("subjectsSection");
+            const title = document.getElementById("yearTitle");
+            const list = document.getElementById("subjectsList");
+
+            list.innerHTML = "";
+            section.style.display = "none";
+
+            if (year === "") {
+                return;
+            }
+
+            const years = {
+                first: "الفرقة الأولى",
+                second: "الفرقة الثانية",
+                third: "الفرقة الثالثة",
+                fourth: "الفرقة الرابعة"
+            };
+
+            title.textContent = years[year];
+            section.style.display = "block";
+
+            if (year === "fourth") {
+                const subjects = [
+                    "الإحصاء التطبيقي",
+                    "إدارة الموارد البشرية",
+                    "أنظمة معلومات المؤسسات",
+                    "تحليلات الأعمال والتنقيب في البيانات",
+                    "إدارة المخاطر وأمن تكنولوجيا المعلومات"
+                ];
+
+                subjects.forEach(function (subject) {
+                    const card = document.createElement("div");
+                    card.className = "service-card";
+
+                    const heading = document.createElement("h3");
+                    heading.textContent = subject;
+
+                    const description = document.createElement("p");
+                    description.textContent = "المقررات الدراسية للفرقة الرابعة.";
+
+                    card.appendChild(heading);
+                    card.appendChild(description);
+                    list.appendChild(card);
+                });
+            } else {
+                const message = document.createElement("p");
+                message.textContent = "سيتم إضافة مواد هذه الفرقة قريباً.";
+                list.appendChild(message);
+            }
+        }
+    </script>
+
+</body>
+</html>
